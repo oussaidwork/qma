@@ -1,0 +1,5 @@
+version: 1
+deploy:
+  path: pocketbase
+  startCommand: ./pocketbase serve --http=0.0.0.0:8080
+  healthcheckPath: /api/health

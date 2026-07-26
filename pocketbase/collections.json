@@ -1,0 +1,143 @@
+{
+  "shops": {
+    "name": "shops",
+    "type": "base",
+    "system": false,
+    "schema": [
+      {
+        "name": "name",
+        "type": "text",
+        "required": true,
+        "unique": false,
+        "options": { "min": 1, "max": 200 }
+      },
+      {
+        "name": "monthly_limit",
+        "type": "number",
+        "required": true,
+        "options": { "min": 0 }
+      },
+      {
+        "name": "description",
+        "type": "text",
+        "required": false,
+        "options": { "max": 500 }
+      }
+    ],
+    "listRule": "@request.auth.id != ''",
+    "viewRule": "@request.auth.id != ''",
+    "createRule": "@request.auth.id != ''",
+    "updateRule": "@request.auth.id != ''",
+    "deleteRule": "@request.auth.id != ''",
+    "sortable": true
+  },
+  "items": {
+    "name": "items",
+    "type": "base",
+    "system": false,
+    "schema": [
+      {
+        "name": "shop",
+        "type": "relation",
+        "required": true,
+        "options": {
+          "collectionId": "shops",
+          "maxSelect": 1,
+          "cascadeDelete": false
+        }
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "required": true,
+        "options": { "min": 1, "max": 200 }
+      },
+      {
+        "name": "price",
+        "type": "number",
+        "required": true,
+        "options": { "min": 0 }
+      },
+      {
+        "name": "quantity",
+        "type": "number",
+        "required": false,
+        "options": { "min": 0 }
+      },
+      {
+        "name": "category",
+        "type": "text",
+        "required": false,
+        "options": { "max": 100 }
+      },
+      {
+        "name": "purchased_date",
+        "type": "date",
+        "required": true,
+        "options": {}
+      },
+      {
+        "name": "notes",
+        "type": "text",
+        "required": false,
+        "options": { "max": 500 }
+      }
+    ],
+    "listRule": "@request.auth.id != ''",
+    "viewRule": "@request.auth.id != ''",
+    "createRule": "@request.auth.id != ''",
+    "updateRule": "@request.auth.id != ''",
+    "deleteRule": "@request.auth.id != ''",
+    "sortable": true
+  },
+  "payments": {
+    "name": "payments",
+    "type": "base",
+    "system": false,
+    "schema": [
+      {
+        "name": "shop",
+        "type": "relation",
+        "required": true,
+        "options": {
+          "collectionId": "shops",
+          "maxSelect": 1,
+          "cascadeDelete": false
+        }
+      },
+      {
+        "name": "amount",
+        "type": "number",
+        "required": true,
+        "options": { "min": 0 }
+      },
+      {
+        "name": "payment_method",
+        "type": "select",
+        "required": true,
+        "options": {
+          "values": ["Cash", "Card", "Transfer", "Other"],
+          "maxSelect": 1
+        }
+      },
+      {
+        "name": "payment_date",
+        "type": "date",
+        "required": true,
+        "options": {}
+      },
+      {
+        "name": "note",
+        "type": "text",
+        "required": false,
+        "options": { "max": 500 }
+      }
+    ],
+    "listRule": "@request.auth.id != ''",
+    "viewRule": "@request.auth.id != ''",
+    "createRule": "@request.auth.id != ''",
+    "updateRule": "@request.auth.id != ''",
+    "deleteRule": "@request.auth.id != ''",
+    "sortable": true
+  }
+}
