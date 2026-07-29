@@ -25,7 +25,8 @@ class PaymentTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final cf = currencyFormat ?? NumberFormat.currency(symbol: '\$', decimalDigits: 2);
+    final cf =
+        currencyFormat ?? NumberFormat.currency(symbol: '\$', decimalDigits: 2);
     final dateFormat = DateFormat('MMM dd, yyyy');
 
     return GlassCard(
@@ -55,33 +56,50 @@ class PaymentTile extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 14),
-          // Amount + details
+          // Shop name + details
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(cf.format(payment.amount),
-                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+                Text(
+                  shopName ?? 'Payment',
+                  style: const TextStyle(
+                      fontWeight: FontWeight.w700, fontSize: 16),
+                ),
                 const SizedBox(height: 2),
                 Text(
                   '${payment.paymentMethod} • ${dateFormat.format(payment.paymentDate)}${payment.note != null ? ' • ${payment.note}' : ''}',
                   style: theme.textTheme.bodySmall,
                 ),
-                if (shopName != null)
-                  Text(shopName!,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.primary, fontWeight: FontWeight.w500)),
               ],
             ),
           ),
-          // Actions
-          if (showActions && (onEdit != null || onDelete != null))
-            Row(mainAxisSize: MainAxisSize.min, children: [
-              if (onEdit != null)
-                IconButton(icon: const Icon(Icons.edit_outlined, size: 16), onPressed: onEdit, visualDensity: VisualDensity.compact),
-              if (onDelete != null)
-                IconButton(icon: const Icon(Icons.delete_outlined, size: 16, color: Colors.red), onPressed: onDelete, visualDensity: VisualDensity.compact),
-            ]),
+          // Amount + actions
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(cf.format(payment.amount),
+                  style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: theme.colorScheme.primary)),
+              if (showActions && (onEdit != null || onDelete != null)) ...[
+                const SizedBox(height: 4),
+                Row(mainAxisSize: MainAxisSize.min, children: [
+                  if (onEdit != null)
+                    IconButton(
+                        icon: const Icon(Icons.edit_outlined, size: 16),
+                        onPressed: onEdit,
+                        visualDensity: VisualDensity.compact),
+                  if (onDelete != null)
+                    IconButton(
+                        icon: const Icon(Icons.delete_outlined,
+                            size: 16, color: Colors.red),
+                        onPressed: onDelete,
+                        visualDensity: VisualDensity.compact),
+                ]),
+              ],
+            ],
+          ),
         ],
       ),
     );

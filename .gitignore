@@ -49,3 +49,7 @@ pocketbase/pb_migrations/
 # Temp
 /tmp
 *.log
+
+# Unwanted project files
+flutter_*.png
+.metadata

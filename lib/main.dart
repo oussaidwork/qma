@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:provider/provider.dart';
 import 'app_state.dart';
 import 'auth_gate.dart';
 import 'theme.dart';
+import 'bloc/dashboard_bloc.dart';
+import 'bloc/shops_bloc.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,8 +17,12 @@ class QMAApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (_) => AppState(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => DashboardBloc()..add(LoadDashboard())),
+        BlocProvider(create: (_) => ShopsBloc()..add(LoadShops())),
+        ChangeNotifierProvider(create: (_) => AppState()),
+      ],
       child: MaterialApp(
         title: 'QMA',
         debugShowCheckedModeBanner: false,
